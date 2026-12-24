@@ -1,0 +1,16 @@
+name: Feature idea
+description: Suggest something that would make tracking placements easier
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation, not the solution. For example, "I apply through 3 different campus drives and lose track of which round each is in".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      placeholder: Let an application belong to a "drive" so I can filter the board by it.

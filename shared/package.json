@@ -1,0 +1,10 @@
+{
+  "name": "@placementpal/shared",
+  "private": true,
+  "type": "module",
+  "description": "Pure, dependency-free logic shared by client and server: salary maths, pipeline stages, streaks, calendar invites.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test *.test.js"
+  }
+}

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # Two people, one headless Chrome (preinstalled on GitHub's Ubuntu runners):
+      # sign up, build a pipeline, compare offers, and never see each other's data.
+      - run: npm run test:e2e
+        env:
+          SCREENSHOTS: e2e-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: e2e/e2e-screenshots
+          if-no-files-found: ignore

@@ -1,0 +1,12 @@
+{
+  "name": "@placementpal/e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser test: two people sign up, build a pipeline, and never see each other's data",
+  "scripts": {
+    "test": "node placementpal.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

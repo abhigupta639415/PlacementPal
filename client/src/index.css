@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/instrument-sans';
+
+@theme {
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+
+  --color-paper: #e7ecf1;
+  --color-sheet: #fdfefe;
+  --color-rule: #c7d2dc;
+  --color-ink: #101a2e;
+  --color-ink-soft: #51607a;
+  --color-stamp: #b5461f;
+  --color-stamp-soft: #f3ded3;
+  --color-seal: #1b6b4f;
+  --color-seal-soft: #d9ece3;
+  --color-brass: #96711f;
+  --color-brass-soft: #f1e5c9;
+}
+
+/* Lights-out: deep navy paper, paler ink, same accent hues lifted for contrast. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-paper: #0c1420;
+    --color-sheet: #141f30;
+    --color-rule: #2b394e;
+    --color-ink: #e7ecf1;
+    --color-ink-soft: #94a3b8;
+    --color-stamp: #e08361;
+    --color-stamp-soft: #2e1d16;
+    --color-seal: #4fbd91;
+    --color-seal-soft: #122922;
+    --color-brass: #d6b161;
+    --color-brass-soft: #2a2412;
+  }
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The torn/perforated top edge used on ticket-style cards: punches paper-colored
+   notches into the card's own background, so it reads as a torn-off ticket stub. */
+.ticket-edge {
+  background-image: radial-gradient(circle at 10px 0, var(--color-paper) 9px, transparent 9.5px);
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+  background-position: top;
+}
+
+.stamp {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  transform: rotate(-3deg);
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sheet-enter {
+  animation: sheet-in 0.18s ease-out;
+}
+
+/* Visible keyboard focus everywhere, styled to match the ink/paper palette. */
+:focus-visible {
+  outline: 2px solid var(--color-seal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

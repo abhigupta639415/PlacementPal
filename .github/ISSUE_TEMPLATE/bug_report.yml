@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in PlacementPal doesn't work the way it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+      placeholder: I added an offer with CTC 12 LPA, but Compare offers showed…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add an application for "Acme Corp"
+        2. Set its stage to Offer, CTC 12,00,000
+        3. Open Compare offers
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android 15, Chrome 131
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+      description: Please don't share your password or session cookie in a public issue.
